@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RichardoAW 聊天室</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="chat-container">
+        <header class="chat-header">
+            <div class="room-info">
+                <h1 class="room-title">聊天室: <span id="roomId">加载中...</span></h1>
+                <div class="room-stats">
+                    <span id="userCount">0</span> 人在线
+                </div>
+            </div>
+            <div class="room-actions">
+                <button id="copyUrlBtn" class="btn-secondary">复制链接</button>
+                <button id="shareBtn" class="btn-secondary">分享</button>
+            </div>
+        </header>
+        
+        <div class="chat-main">
+            <div class="messages-container" id="messagesContainer">
+                <div class="welcome-message">
+                    <p>欢迎来到聊天室！开始你的对话吧 🎉</p>
+                </div>
+            </div>
+            
+            <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                <span id="typingUsers"></span>
+            </div>
+        </div>
+        
+        <div class="chat-input-container">
+            <div class="input-wrapper">
+                <button id="emojiBtn" class="input-btn emoji-btn" title="表情">😊</button>
+                <button id="voiceInputBtn" class="input-btn voice-input-btn" title="语音输入">🎤</button>
+                <input type="text" id="messageInput" placeholder="输入消息..." maxlength="500" autocomplete="off">
+                <button id="voiceChatBtn" class="input-btn voice-chat-btn" title="语音聊天">🔊</button>
+                <button id="sendBtn" class="send-btn">发送</button>
+            </div>
+            <div class="voice-input-status" id="voiceInputStatus" style="display: none;">
+                <span class="recording-indicator">🎤 正在录音...</span>
+                <button id="stopVoiceInput" class="stop-btn">停止</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 用户名输入模态框 -->
+    <div id="usernameModal" class="modal">
+        <div class="modal-content">
+            <h2>设置你的昵称</h2>
+            <input type="text" id="usernameInput" placeholder="输入你的昵称" maxlength="20" autocomplete="off">
+            <button id="joinBtn" class="btn-primary">加入聊天室</button>
+        </div>
+    </div>
+    
+    <!-- 表情包选择器 -->
+    <div id="emojiPicker" class="emoji-picker" style="display: none;">
+        <div class="emoji-categories">
+            <button class="emoji-category active" data-category="smileys">😊</button>
+            <button class="emoji-category" data-category="people">👥</button>
+            <button class="emoji-category" data-category="animals">🐶</button>
+            <button class="emoji-category" data-category="food">🍕</button>
+            <button class="emoji-category" data-category="activities">⚽</button>
+            <button class="emoji-category" data-category="objects">📱</button>
+        </div>
+        <div class="emoji-grid" id="emojiGrid">
+            <!-- 表情包将通过JavaScript动态加载 -->
+        </div>
+    </div>
+    
+    <!-- 语音聊天申请模态框 -->
+    <div id="voiceChatModal" class="modal" style="display: none;">
+        <div class="modal-content voice-chat-modal">
+            <div class="modal-header">
+                <h2>语音聊天</h2>
+                <button id="closeVoiceChatModal" class="close-btn">×</button>
+            </div>
+            <div class="user-selection">
+                <h3>选择要语音聊天的用户：</h3>
+                <div class="user-list" id="userList">
+                    <!-- 用户列表将通过JavaScript动态加载 -->
+                </div>
+            </div>
+            <div class="voice-chat-controls">
+                <button id="loadUserList" class="voice-chat-btn">加载用户列表</button>
+                <button id="requestVoiceChat" class="voice-chat-btn" disabled style="display: none;">申请语音聊天</button>
+                <button id="stopVoiceChat" class="voice-chat-btn stop" style="display: none;">结束语音聊天</button>
+            </div>
+            <div class="voice-chat-status" id="voiceChatStatus">
+                <p>点击"加载用户列表"查看房间内的用户</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 语音聊天申请通知 -->
+    <div id="voiceChatRequestModal" class="modal" style="display: none;">
+        <div class="modal-content voice-request-modal">
+            <h2>语音聊天申请</h2>
+            <div class="request-info">
+                <div class="requester-avatar">👤</div>
+                <div class="requester-details">
+                    <p class="requester-name" id="requesterName">用户</p>
+                    <p class="request-text">申请与你进行语音聊天</p>
+                </div>
+            </div>
+            <div class="request-actions">
+                <button id="acceptVoiceChat" class="voice-chat-btn accept">接受</button>
+                <button id="rejectVoiceChat" class="voice-chat-btn reject">拒绝</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 语音聊天状态指示器 -->
+    <div id="voiceChatIndicator" class="voice-chat-indicator">
+        <span id="voiceChatStatusText">语音聊天进行中</span>
+    </div>
+    
+    <!-- 通知提示 -->
+    <div id="notification" class="notification"></div>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="chat.js"></script>
+</body>
+</html>
